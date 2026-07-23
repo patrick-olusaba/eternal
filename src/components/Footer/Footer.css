@@ -1,0 +1,256 @@
+.footer {
+  background: #fff;
+  color: #64748b;
+  margin-top: auto;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+/* Brand */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer__logo {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer__logo-img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.footer__desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 360px;
+}
+
+.footer__social {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: all var(--transition-base);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.footer__social-link:hover {
+  border-color: #d1d5db;
+  background: #fff;
+  transform: scale(1.08);
+  box-shadow: var(--shadow-md);
+}
+
+.footer__social-link--facebook {
+  color: #1877F2;
+  background: #EBF2FE;
+}
+
+.footer__social-link--facebook:hover {
+  color: #1877F2;
+  background: #DBE7FD;
+}
+
+.footer__social-link--instagram {
+  color: #E4405F;
+  background: #FDEEF1;
+}
+
+.footer__social-link--instagram:hover {
+  color: #E4405F;
+  background: #FCE4E8;
+}
+
+.footer__social-link--twitter {
+  color: #0F1419;
+  background: #F2F2F2;
+}
+
+.footer__social-link--twitter:hover {
+  color: #0F1419;
+  background: #E6E6E6;
+}
+
+.footer__social-link--linkedin {
+  color: #0A66C2;
+  background: #E8F1FA;
+}
+
+.footer__social-link--linkedin:hover {
+  color: #0A66C2;
+  background: #D6E7F7;
+}
+
+/* Columns */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__heading {
+  color: #1a1a2e;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+}
+
+.footer__link {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__link:hover {
+  color: var(--color-text);
+  transform: translateX(4px);
+}
+
+.footer__contact-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Bottom */
+.footer__bottom {
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer__bottom-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copy {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.footer__payments {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__payment-icon {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.5px;
+  background: #f5f5f5;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* Back to top */
+.footer__back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.footer__back-to-top--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.footer__back-to-top:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(0) scale(1.08);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .footer__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 28px 20px 20px;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .footer__desc {
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+  .footer__heading {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+  .footer__link {
+    font-size: 0.8rem;
+    padding: 3px 0;
+  }
+  .footer__col {
+    gap: 4px;
+  }
+  .footer__bottom-inner {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 14px 20px;
+  }
+  .footer__copy {
+    font-size: 0.76rem;
+  }
+  .footer__payment-icon {
+    font-size: 0.65rem;
+    padding: 6px 10px;
+  }
+  .footer__back-to-top {
+    display: none;
+  }
+}

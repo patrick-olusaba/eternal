@@ -1,0 +1,260 @@
+.cart-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  min-height: 70vh;
+}
+
+/* Empty */
+.cart-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: #94a3b8;
+}
+
+.cart-page__empty .cart-page__heading {
+  font-size: 2rem;
+  color: #cbd5e1;
+}
+
+/* Header */
+.cart-page__header {
+  margin-bottom: 32px;
+}
+
+.cart-page__heading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 4px;
+}
+
+.cart-page__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.cart-page__breadcrumb-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-page__add-more {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #22c55e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cart-page__add-more:hover {
+  text-decoration: underline;
+}
+
+.cart-page__clear-all {
+  background: none;
+  border: none;
+  font-size: 0.82rem;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.cart-page__clear-all:hover {
+  background: #fef2f2;
+}
+
+.cart-page__clear-all--confirm {
+  background: #fef2f2;
+  font-weight: 600;
+}
+
+/* Layout */
+.cart-page__layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Table */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table__th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-table__th--center {
+  text-align: center;
+}
+
+.cart-table__th--right {
+  text-align: right;
+}
+
+.cart-table__th--remove {
+  text-align: center;
+}
+
+/* ===== Summary Card ===== */
+.cart-summary {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px;
+  position: sticky;
+  top: 140px;
+}
+
+.cart-summary__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 16px;
+}
+
+.cart-summary__label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0 0 10px;
+}
+
+.cart-summary__radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.cart-summary__radio input {
+  accent-color: #94a3b8;
+}
+
+.cart-summary__divider {
+  border-top: 1px solid #e5e7eb;
+  margin: 16px 0;
+}
+
+.cart-summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.cart-summary__row span:last-child {
+  font-weight: 500;
+  color: #64748b;
+}
+
+.cart-summary__free {
+  color: #22c55e !important;
+}
+
+.cart-summary__coupon {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cart-summary__coupon input {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  outline: none;
+  color: #333;
+  min-width: 0;
+}
+
+.cart-summary__coupon input:focus {
+  border-color: #22c55e;
+}
+
+.cart-summary__coupon button {
+  background: #475569;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.cart-summary__coupon button:hover {
+  background: #334155;
+}
+
+.cart-summary__coupon-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #22c55e;
+  background: #f0fdf4;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.cart-summary__coupon-applied button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 2px;
+}
+
+.cart-summary__coupon-applied button:hover {
+  color: #ef4444;
+}
+
+.cart-summary__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+@media (max-width: 768px) {
+  .cart-page__layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-summary {
+    position: static;
+  }
+}
