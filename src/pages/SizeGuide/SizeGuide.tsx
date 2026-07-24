@@ -37,7 +37,7 @@ const tips = [
   { title: 'Watch Sizing', desc: 'For watches, measure your wrist with a flexible tape just below the wrist bone. Most of our watches have adjustable straps and removable links for a custom fit.' },
 ];
 
-type Tab = 'clothing' | 'watches' | 'shoes';
+type Tab = 'clothing' | 'hoodies' | 'shoes';
 
 export default function SizeGuide() {
   useDocumentTitle('Size Guide');
@@ -50,13 +50,13 @@ export default function SizeGuide() {
         <p className="size-guide__subtitle">Find your perfect fit with our detailed sizing charts.</p>
 
         <div className="size-guide__tabs">
-          {(['clothing', 'watches', 'shoes'] as Tab[]).map((t) => (
+          {(['clothing', 'hoodies', 'shoes'] as Tab[]).map((t) => (
             <button
               key={t}
               className={`size-guide__tab ${tab === t ? 'size-guide__tab--active' : ''}`}
               onClick={() => setTab(t)}
             >
-              {t === 'clothing' ? 'Clothing' : t === 'watches' ? 'Watches' : 'Shoes'}
+              {t === 'clothing' ? 'Clothing' : t === 'hoodies' ? 'hoodies' : 'Shoes'}
             </button>
           ))}
         </div>
@@ -92,7 +92,7 @@ export default function SizeGuide() {
           </div>
         )}
 
-        {tab === 'watches' && (
+        {tab === 'hoodies' && (
           <div className="size-guide__table-wrap">
             <table className="size-guide__table">
               <thead>

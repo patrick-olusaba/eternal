@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { addDocument } from '../../firebase/firestore';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import './Contact.css';
 
@@ -33,7 +34,8 @@ export default function Contact() {
       ...form,
       date: new Date().toISOString(),
     };
-    saveMessage(msg);    setSent(true);
+    saveMessage(msg);
+    await addDocument('messages', msg);    setSent(true);
     setForm({ name: '', email: '', subject: '', message: '' });
     setSubmitting(false);
   };

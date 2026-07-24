@@ -141,8 +141,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.dashboard__brand-logo {
-  height: 44px;
+.dashboard__brand-logo { height: 220px;
   width: auto;
   display: block;
 }
@@ -1082,7 +1081,7 @@
 
 .admin__card-img {
   width: 52px;
-  height: 52px;
+  height: 64px;
   object-fit: cover;
   border-radius: 8px;
   flex-shrink: 0;
@@ -1630,7 +1629,7 @@
 
   .dashboard__navbar-inner { padding: 0 12px; }
 
-  .dashboard__brand-logo { height: 32px; }
+  .dashboard__brand-logo { height: 64px; }
 
   .dashboard__nav-btn {
     padding: 6px 8px;
@@ -1650,7 +1649,7 @@
     gap: 14px;
   }
 
-  .dashboard__stat-icon { width: 44px; height: 44px; }
+  .dashboard__stat-icon { width: 44px; height: 64px; }
   .dashboard__stat-value { font-size: 1.15rem; }
 
   .stat-card { padding: 18px; gap: 14px; }

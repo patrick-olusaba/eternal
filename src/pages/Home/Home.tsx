@@ -6,6 +6,7 @@ import { formatKSh } from '../../utils/currency';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import RecentlyViewed from '../../components/RecentlyViewed/RecentlyViewed';
+import { addDocument } from '../../firebase/firestore';
 import SkeletonCard from '../../components/SkeletonCard/SkeletonCard';
 import './Home.css';
 
@@ -13,12 +14,12 @@ const highlights = [
   {
     image: '/hero/watch.png',
     overline: 'NEW ARRIVALS',
-    title: 'Timeless style,\nyou\'ll love.',
-    accent: 'Prices you\'ll trust.',
+    title: 'Premium hoodies,\nbuilt to last.',
+    accent: 'Heavyweight comfort.',
     startsAt: 'Starts from',
-    category: 'watches',
-    link: '/shop/watches',
-    linkText: 'SHOP WATCHES',
+    category: 'hoodies',
+    link: '/shop/hoodies',
+    linkText: 'SHOP HOODIES',
     color: '#ecfdf3',
     chipBg: '#d1fae5',
     chipColor: '#16a34a',
@@ -26,12 +27,12 @@ const highlights = [
   {
     image: '/hero/dress.png',
     overline: 'TRENDING',
-    title: 'Dresses that\nturn heads.',
-    accent: 'Elegant & affordable.',
+    title: 'Tees that\nspeak volumes.',
+    accent: 'Clean, essential style.',
     startsAt: 'Starts from',
-    category: 'dresses',
-    link: '/shop/dresses',
-    linkText: 'SHOP DRESSES',
+    category: 'tshirts',
+    link: '/shop/tshirts',
+    linkText: 'SHOP TEES',
     color: '#fdf2f8',
     chipBg: '#fce7f3',
     chipColor: '#db2777',
@@ -42,7 +43,7 @@ const highlights = [
     title: 'Style that\nspeaks volumes.',
     accent: 'Curated looks for you.',
     startsAt: 'From',
-    category: 'watches',
+    category: 'hoodies',
     link: '/shop',
     linkText: 'EXPLORE COLLECTION',
     color: '#f5f0eb',
@@ -55,7 +56,7 @@ const highlights = [
     title: 'Fresh fits,\nbold moves.',
     accent: 'Wardrobe essentials.',
     startsAt: 'From',
-    category: 'dresses',
+    category: 'tshirts',
     link: '/shop',
     linkText: 'DISCOVER MORE',
     color: '#f0f4ff',
@@ -76,12 +77,12 @@ const highlights = [
     chipColor: '#c53030',
   },
   {
-    image: '/hero/hero4.png',
+    image: '/logo/logo-white.png',
     overline: 'ETERNAL',
     title: 'Your style,\nyour story.',
-    accent: 'Kenyan fashion, redefined.',
+    accent: 'Streetwear, elevated.',
     startsAt: 'Discover',
-    category: 'dresses',
+    category: 'tshirts',
     link: '/shop',
     linkText: 'EXPLORE ALL',
     color: '#f0f4ff',
@@ -90,7 +91,7 @@ const highlights = [
   },
 ];
 
-const categories = ['watches', 'dresses', 'pants', 'blouses', 'tshirts', 'sweaters'];
+const categories = ['hoodies', 'tshirts'];
 
 function useScrollReveal() {
   useEffect(() => {
@@ -171,7 +172,8 @@ export default function Home() {
       return;
     }
     subs.push({ email: cleanEmail, date: new Date().toISOString() });
-    localStorage.setItem('eternal_subscribers', JSON.stringify(subs));    addToast('Subscribed! You\'ll receive our latest updates.');
+    localStorage.setItem('eternal_subscribers', JSON.stringify(subs));
+    await addDocument('subscribers', { email: cleanEmail });    addToast('Subscribed! You\'ll receive our latest updates.');
     setNewsletterEmail('');
   };
 
@@ -237,7 +239,7 @@ export default function Home() {
 
           {/* Side Cards */}
           <div className="hero__side reveal">
-            <Link to="/shop/watches" className="hero__side-card hero__side-card--orange">
+            <Link to="/shop/hoodies" className="hero__side-card hero__side-card--orange">
               <div>
                 <p className="hero__side-title">Best<br />products</p>
                 <p className="hero__side-link">
@@ -253,7 +255,7 @@ export default function Home() {
                 className="hero__side-image"
               />
             </Link>
-            <Link to="/shop/dresses" className="hero__side-card hero__side-card--blue">
+            <Link to="/shop/tshirts" className="hero__side-card hero__side-card--blue">
               <div>
                 <p className="hero__side-title">20%<br />discounts</p>
                 <p className="hero__side-link">

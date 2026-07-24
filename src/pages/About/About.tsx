@@ -101,7 +101,7 @@ export default function About() {
             <p>
               Behind every order is a team that cares. From our warehouse crew in Nairobi to our
               customer support team, we're all working toward the same goal: putting a smile on
-              your face when you open that ETERNAL package.
+              your face when you open that Eternal package.
             </p>
           </div>
           <div className="about__mission-visual">

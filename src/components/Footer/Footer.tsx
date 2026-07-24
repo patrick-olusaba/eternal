@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
+  const { theme } = useTheme();
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -25,10 +27,10 @@ export default function Footer() {
       <div className="footer__container">
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
-            <img src="/logo/logo.png" alt="Eternal" className="footer__logo-img" />
+            <img src={theme === "dark" ? "/logo/logo-white.png" : "/logo/logo.png"} alt="Eternal" className="footer__logo-img" />
           </Link>
           <p className="footer__desc">
-            Welcome to ETERNAL, your ultimate destination for the latest fashion and accessories. From watches and dresses to everyday essentials, we bring you the best in style — all in one place.
+            Welcome to Eternal — premium clothline for hoodies and t-shirts. Streetwear essentials built for comfort, style, and everyday wear.
           </p>
           <div className="footer__social">
             <a href="#" className="footer__social-link footer__social-link--facebook" aria-label="Facebook">
@@ -57,12 +59,12 @@ export default function Footer() {
 
         <div className="footer__col">
           <h4 className="footer__heading">PRODUCTS</h4>
-          <Link to="/shop/watches" className="footer__link">Watches</Link>
-          <Link to="/shop/dresses" className="footer__link">Dresses</Link>
-          <Link to="/shop/pants" className="footer__link">Pants</Link>
-          <Link to="/shop/blouses" className="footer__link">Shirts</Link>
+          <Link to="/shop/hoodies" className="footer__link">Hoodies</Link>
           <Link to="/shop/tshirts" className="footer__link">T-Shirts</Link>
-          <Link to="/shop/sweaters" className="footer__link">Sweaters</Link>
+          <Link to="/shop/tshirts" className="footer__link">T-Shirts</Link>
+          <Link to="/shop/hoodies" className="footer__link">Hoodies</Link>
+          <Link to="/shop/tshirts" className="footer__link">T-Shirts</Link>
+          <Link to="/shop/hoodies" className="footer__link">Hoodies</Link>
         </div>
 
         <div className="footer__col">

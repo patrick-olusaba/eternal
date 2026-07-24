@@ -6,6 +6,7 @@ import { WishlistProvider } from './context/WishlistContext';
 import { CompareProvider } from './context/CompareContext';
 import { ToastProvider } from './context/ToastContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import App from './App';
 import './index.css';
@@ -13,6 +14,7 @@ import './index.css';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <ThemeProvider>
       <AuthProvider>
       <CartProvider>
         <WishlistProvider>
@@ -26,6 +28,7 @@ createRoot(document.getElementById('root')!).render(
         </WishlistProvider>
       </CartProvider>
       </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>
 );

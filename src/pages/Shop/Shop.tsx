@@ -53,7 +53,7 @@ const categoryHero: Record<string, { image: string; title: string; subtitle: str
 
 export default function Shop() {
   const { category } = useParams();
-  useDocumentTitle(category ? (category === 'blouses' ? 'Shirts' : category.charAt(0).toUpperCase() + category.slice(1)) : 'Shop');
+  useDocumentTitle(category ? (category === 'tshirts' ? 'T-Shirts' : category.charAt(0).toUpperCase() + category.slice(1)) : 'Shop');
   const [searchParams, setSearchParams] = useSearchParams();
   const [sort, setSort] = useState<SortOption>((searchParams.get('sort') as SortOption) || 'rating');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 100000]);
@@ -131,7 +131,7 @@ export default function Shop() {
 
   const hasActiveFilters = selectedSizes.size > 0 || selectedColors.size > 0 || saleOnly;
 
-  const title = category ? (category === 'blouses' ? 'Shirts' : category.charAt(0).toUpperCase() + category.slice(1)) : 'All Products';
+  const title = category ? (category === 'tshirts' ? 'T-Shirts' : category.charAt(0).toUpperCase() + category.slice(1)) : 'All Products';
 
   return (
     <div className="shop">
@@ -183,8 +183,8 @@ export default function Shop() {
           <div className="filter">
             <h4 className="filter__title">Category</h4>
             <div className="filter__cats">
-              {['watches', 'dresses', 'pants', 'blouses', 'tshirts', 'sweaters'].map((cat) => {
-                const display = cat === 'blouses' ? 'Shirts' : cat.charAt(0).toUpperCase() + cat.slice(1);
+              {['hoodies', 'tshirts'].map((cat) => {
+                const display = cat === 'tshirts' ? 'T-Shirts' : cat.charAt(0).toUpperCase() + cat.slice(1);
                 return (
                 <a
                   key={cat}

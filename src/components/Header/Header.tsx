@@ -2,43 +2,20 @@ import { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { getProductsByCategory, searchProducts } from '../../data/products';
 import { formatKSh } from '../../utils/currency';
 import './Header.css';
 
 const megaMenuData: Record<string, { label: string; href: string }[]> = {
-  watches: [
-    { label: 'Chronograph', href: '/shop/watches' },
-    { label: 'Minimalist', href: '/shop/watches' },
-    { label: 'Sport & Diver', href: '/shop/watches' },
-    { label: 'Smart Watches', href: '/shop/watches' },
-    { label: 'Vintage', href: '/shop/watches' },
-    { label: 'Ceramic', href: '/shop/watches' },
-  ],
-  dresses: [
-    { label: 'Midi Dresses', href: '/shop/dresses' },
-    { label: 'Maxi Dresses', href: '/shop/dresses' },
-    { label: 'Mini Dresses', href: '/shop/dresses' },
-    { label: 'Cocktail & Evening', href: '/shop/dresses' },
-    { label: 'Shirt Dresses', href: '/shop/dresses' },
-    { label: 'Wrap Dresses', href: '/shop/dresses' },
-  ],
-  pants: [
-    { label: 'Wide-Leg', href: '/shop/pants' },
-    { label: 'Slim & Skinny', href: '/shop/pants' },
-    { label: 'Jeans', href: '/shop/pants' },
-    { label: 'Cargo & Utility', href: '/shop/pants' },
-    { label: 'Tailored Trousers', href: '/shop/pants' },
-    { label: 'Joggers & Loungewear', href: '/shop/pants' },
-  ],
-  blouses: [
-    { label: 'Button-Ups', href: '/shop/blouses' },
-    { label: 'Chiffon & Sheer', href: '/shop/blouses' },
-    { label: 'Linen Tops', href: '/shop/blouses' },
-    { label: 'Peplum', href: '/shop/blouses' },
-    { label: 'Tanks & Camis', href: '/shop/blouses' },
-    { label: 'Tunics', href: '/shop/blouses' },
+  hoodies: [
+    { label: 'Pullover Hoodies', href: '/shop/hoodies' },
+    { label: 'Zip-Up Hoodies', href: '/shop/hoodies' },
+    { label: 'Oversized Hoodies', href: '/shop/hoodies' },
+    { label: 'Cropped Hoodies', href: '/shop/hoodies' },
+    { label: 'Heavyweight Hoodies', href: '/shop/hoodies' },
+    { label: 'Graphic Hoodies', href: '/shop/hoodies' },
   ],
   tshirts: [
     { label: 'Crew Neck', href: '/shop/tshirts' },
@@ -48,23 +25,14 @@ const megaMenuData: Record<string, { label: string; href: string }[]> = {
     { label: 'Crop Tops', href: '/shop/tshirts' },
     { label: 'Henley', href: '/shop/tshirts' },
   ],
-  sweaters: [
-    { label: 'Crew Neck', href: '/shop/sweaters' },
-    { label: 'V-Neck', href: '/shop/sweaters' },
-    { label: 'Turtleneck', href: '/shop/sweaters' },
-    { label: 'Cardigans', href: '/shop/sweaters' },
-    { label: 'Pullovers', href: '/shop/sweaters' },
-    { label: 'Knit Vests', href: '/shop/sweaters' },
-  ],
 };
 
-const categoryDisplay: Record<string, string> = {
-  blouses: 'Shirts',
-};
+const categoryDisplay: Record<string, string> = {};
 
 export default function Header() {
   const { itemCount, cartBounce, toggleCart } = useCart();
   const { count: wishlistCount } = useWishlist();
+  const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState<string | null>(null);
@@ -122,7 +90,7 @@ export default function Header() {
       <div className="header__main">
         <div className="header__container">
           <Link to="/" className="header__logo">
-            <img src="/logo/logo.png" alt="Eternal" className="header__logo-img" />
+            <img src={theme === "dark" ? "/logo/logo-white.png" : "/logo/logo.png"} alt="Eternal" className="header__logo-img" />
           </Link>
 
           <nav className="header__nav">
@@ -181,7 +149,25 @@ export default function Header() {
             )}
           </div>
 
-          <div className="header__actions">
+<div className="header__actions">
+          
+
+                    <button
+            className="header__theme-btn"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            )}
+          </button>
             <button
               className={`header__hamburger ${mobileMenuOpen ? 'header__hamburger--open' : ''}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

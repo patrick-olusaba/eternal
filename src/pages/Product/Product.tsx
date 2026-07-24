@@ -11,6 +11,7 @@ import RecentlyViewed from '../../components/RecentlyViewed/RecentlyViewed';
 import useRecentlyViewed from '../../hooks/useRecentlyViewed';
 import { formatKSh, FREE_SHIPPING_THRESHOLD } from '../../utils/currency';
 import { getReviews, getReviewStats, addReview } from '../../utils/reviewStorage';
+import { addDocument } from '../../firebase/firestore';
 import type { Review } from '../../utils/reviewStorage';
 import './Product.css';
 
@@ -108,7 +109,8 @@ export default function Product() {
       comment: reviewForm.comment.trim(),
       date: new Date().toISOString(),
     };
-    addReview(newReview);    setReviews(getReviews(product.id));
+    addReview(newReview);
+    await addDocument('reviews', newReview);    setReviews(getReviews(product.id));
     setReviewForm({ name: '', rating: 5, comment: '' });
     setReviewSubmitted(true);
     addToast('Review submitted! Thank you for your feedback.');
@@ -119,7 +121,7 @@ export default function Product() {
       <div className="product-page__breadcrumb">
         <Link to="/">Home</Link>
         <span>/</span>
-        <Link to={`/shop/${product.category}`}>{product.category === 'blouses' ? 'Shirts' : product.category}</Link>
+        <Link to={`/shop/${product.category}`}>{product.category === 'tshirts' ? 'T-Shirts' : 'Hoodies'}</Link>
         <span>/</span>
         <span>{product.name}</span>
       </div>
@@ -188,7 +190,7 @@ export default function Product() {
                 <button
                   key={color}
                   className={`swatch ${color === selectedColor ? 'swatch--active' : ''}`}
-                  onClick={() => setSelectedColor(color)}
+                  onClick={() => { setSelectedColor(color); const idx = product.colors.indexOf(color); if (idx < product.images.length) setActiveImage(idx); }}
                 >
                   {color}
                 </button>
